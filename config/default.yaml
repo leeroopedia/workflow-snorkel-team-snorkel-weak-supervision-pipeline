@@ -1,0 +1,34 @@
+# Weak Supervision Pipeline - Default Configuration
+# --------------------------------------------------
+
+# Label model settings
+label_model:
+  cardinality: 2               # Number of label classes (2 = binary)
+  n_epochs: 100                # Training epochs for the label model
+  lr: 0.01                     # Learning rate
+  l2: 0.0                      # L2 regularization weight
+  optimizer: "sgd"             # Optimizer: sgd | adam | adamax
+  lr_scheduler: "constant"     # LR schedule: constant | linear | exponential | step
+  prec_init: 0.7               # Prior on LF precision (accuracy)
+  seed: 42                     # Random seed for reproducibility
+
+# Labeling function application
+applier:
+  progress_bar: true           # Show progress bar during LF application
+  fault_tolerant: false        # If true, skip LFs that throw errors
+
+# Evaluation
+evaluation:
+  metrics:
+    - accuracy
+    - f1
+    - precision
+    - recall
+  tie_break_policy: "abstain"  # How to break ties: abstain | random | true-random
+
+# Output
+output:
+  dir: "outputs"               # Directory for saving results
+  save_label_matrix: true      # Save the label matrix L
+  save_probs: true             # Save probabilistic labels
+  save_model: true             # Save the trained label model
